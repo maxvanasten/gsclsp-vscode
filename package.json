@@ -1,0 +1,69 @@
+{
+  "name": "gsclsp-vscode",
+  "displayName": "GSCLSP for GSC",
+  "publisher": "maxvanasten",
+  "description": "VS Code extension for the GSC language server.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:gsc"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "gsc",
+        "aliases": [
+          "GSC",
+          "gsc"
+        ],
+        "extensions": [
+          ".gsc"
+        ]
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "GSC Language Server",
+      "properties": {
+        "gsclsp.path": {
+          "type": "string",
+          "default": "",
+          "description": "Path to a custom gsclsp binary. If set, auto-download is skipped."
+        },
+        "gsclsp.trace.server": {
+          "type": "string",
+          "default": "off",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "description": "Trace level for the language server."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/maxvanasten/gsclsp-vscode"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  }
+}
