@@ -3,7 +3,7 @@
   "displayName": "GSCLSP for GSC",
   "publisher": "maxvanasten",
   "description": "VS Code extension for the GSC language server.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "engines": {
     "vscode": "^1.80.0"
   },

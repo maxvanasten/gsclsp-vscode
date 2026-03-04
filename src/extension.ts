@@ -14,6 +14,7 @@ const GSCP_REPO = "maxvanasten/gscp";
 
 type AssetInfo = {
   assetName: string;
+  destinationName: string;
   platform: string;
   arch: string;
 };
@@ -28,6 +29,7 @@ function resolveAssetName(baseName: "gsclsp" | "gscp"): AssetInfo | null {
     }
     return {
       assetName: `${baseName}-win32-x64.exe`,
+      destinationName: `${baseName}.exe`,
       platform,
       arch
     };
@@ -39,6 +41,7 @@ function resolveAssetName(baseName: "gsclsp" | "gscp"): AssetInfo | null {
     }
     return {
       assetName: `${baseName}-${platform}-${arch}`,
+      destinationName: `${baseName}-${platform}-${arch}`,
       platform,
       arch
     };
@@ -147,8 +150,14 @@ async function ensureBinary(
     throw new Error(`Unsupported platform or architecture: ${process.platform} ${process.arch}`);
   }
 
-  const destination = path.join(storageDir, asset.assetName);
+  const destination = path.join(storageDir, asset.destinationName);
   if (await fileExists(destination)) {
+    return destination;
+  }
+
+  const legacyPath = path.join(storageDir, asset.assetName);
+  if (process.platform === "win32" && (await fileExists(legacyPath))) {
+    await fs.promises.rename(legacyPath, destination);
     return destination;
   }
 
@@ -180,7 +189,7 @@ async function resolveServerPath(
   const configuredPath = config.get<string>("path");
   if (configuredPath && configuredPath.trim().length > 0) {
     outputChannel.appendLine(`Using gsclsp from setting: ${configuredPath}`);
-    return { serverPath: configuredPath };
+    return { serverPath: configuredPath, pathPrefix: path.dirname(configuredPath) };
   }
 
   const storageDir = context.globalStorageUri.fsPath;
