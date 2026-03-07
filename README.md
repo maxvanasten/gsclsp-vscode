@@ -5,7 +5,7 @@ VS Code extension for the GSC language server used in older Call of Duty titles.
 ## Features
 
 - Language Server Protocol support for `.gsc` files
-- Auto-downloads `gsclsp` and its dependency `gscp` on first activation
+- Auto-downloads `gsclsp` and its dependency `gscp`, with automatic updates
 - Optional override to use a custom `gsclsp` binary
 
 ## Install
@@ -22,7 +22,15 @@ Both binaries are stored in the extension's global storage directory.
 | Setting | Description | Default |
 | --- | --- | --- |
 | `gsclsp.path` | Path to a custom `gsclsp` binary. When set, auto-download is skipped. | `""` |
+| `gsclsp.updates.enabled` | Enable automatic updates for `gsclsp` and `gscp` binaries. | `true` |
+| `gsclsp.updates.check` | How often to check GitHub Releases for updated binaries (`always`, `daily`, `weekly`, `never`). | `always` |
 | `gsclsp.trace.server` | Trace level for the language server (`off`, `messages`, `verbose`). | `off` |
+
+## Commands
+
+| Command | Description |
+| --- | --- |
+| `GSC: Update gsclsp Binaries` | Force-refresh `gsclsp` and `gscp` from GitHub Releases. |
 
 ## Troubleshooting
 

@@ -3,7 +3,7 @@
   "displayName": "GSCLSP for GSC",
   "publisher": "maxvanasten",
   "description": "VS Code extension for the GSC language server.",
-  "version": "0.2.1",
+  "version": "0.2.3",
   "engines": {
     "vscode": "^1.80.0"
   },
@@ -11,7 +11,8 @@
     "Programming Languages"
   ],
   "activationEvents": [
-    "onLanguage:gsc"
+    "onLanguage:gsc",
+    "onCommand:gsclsp.updateBinaries"
   ],
   "main": "./out/extension.js",
   "contributes": {
@@ -36,6 +37,22 @@
           "default": "",
           "description": "Path to a custom gsclsp binary. If set, auto-download is skipped."
         },
+        "gsclsp.updates.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable automatic updates for gsclsp and gscp binaries."
+        },
+        "gsclsp.updates.check": {
+          "type": "string",
+          "default": "always",
+          "enum": [
+            "always",
+            "daily",
+            "weekly",
+            "never"
+          ],
+          "description": "How often to check GitHub Releases for updated binaries."
+        },
         "gsclsp.trace.server": {
           "type": "string",
           "default": "off",
@@ -47,7 +64,13 @@
           "description": "Trace level for the language server."
         }
       }
-    }
+    },
+    "commands": [
+      {
+        "command": "gsclsp.updateBinaries",
+        "title": "GSC: Update gsclsp Binaries"
+      }
+    ]
   },
   "scripts": {
     "compile": "tsc -p ./",
